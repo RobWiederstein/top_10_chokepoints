@@ -1,0 +1,4 @@
+/* only for the published deck: hides the picture file names */
+.reveal .file { display: none; }
+/* in the top right corner, where the file name was, so the picture keeps its size */
+.reveal .caution { position: absolute; right: 0; top: 0; font-size: 0.6em; font-weight: 700; color: #b2182b; }

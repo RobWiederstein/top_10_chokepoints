@@ -1,0 +1,389 @@
+---
+title: "Chokepoints: working slides, not for publication"
+format:
+  revealjs:
+    width: 1600
+    height: 1000
+    slide-number: c/t
+    toc: true
+    toc-depth: 1
+    toc-title: Outline
+    embed-resources: true
+    margin: 0.02
+    css: slides.css
+bibliography: ../chokepoints.bib
+csl: ../ieee.csl
+execute:
+  echo: false
+knitr:
+  opts_knit:
+    root.dir: ..
+---
+
+```{r}
+source("R/place_facts.R")
+small <- function(file) knitr::kable(read.csv(file, check.names = FALSE), format.args = list(big.mark = ","))
+```
+
+# Cut from the opening
+
+## Oxford: what blocked chokepoints cost {.words}
+
+- Ships carry 80% of trade by volume, 50% by value [@verschuur_systemic_2025]
+- Taiwan and Malacca: about 20% of sea trade each [@verschuur_systemic_2025]
+- Threats: war, piracy, terrorism, accidents, weather [@verschuur_systemic_2025]
+- Trade at risk: \$191 billion a year [@verschuur_systemic_2025]
+- Expected losses: \$13 billion a year [@verschuur_systemic_2025]
+
+## Zhao {.words}
+
+- China: nearly 90% of trade by weight goes by sea [@zhao_impacts_2026]
+- Malacca: 39% of China's sea imports, 27% of exports [@zhao_impacts_2026]
+- Hormuz: 12% of China's sea imports [@zhao_impacts_2026]
+- Hormuz and Bosporus: no way around by sea [@zhao_impacts_2026]
+- Suez closed: two-week detour [@zhao_impacts_2026]
+- Each \$1 of disrupted trade: \$4.70 of world output [@zhao_impacts_2026]
+
+## Normandy Index {.words}
+
+The European Parliament's yearly ranking of countries by threats to peace, from war and terrorism to crime and climate change. 2025 edition, mostly 2024 data.
+
+- Threats to peace: highest since 2019 [@stanicek_mapping_2026]
+- Yemen (Bab el-Mandeb): 132nd of 138, where 1st is safest [@stanicek_mapping_2026]
+- Iran (Hormuz): 119th [@stanicek_mapping_2026]
+- Turkey (Turkish Straits): 96th [@stanicek_mapping_2026]
+- Egypt (Suez): 78th [@stanicek_mapping_2026]
+- United States: 74th [@stanicek_mapping_2026]
+- Israel: 71st [@stanicek_mapping_2026]
+- China (Taiwan Strait): 62nd [@stanicek_mapping_2026]
+
+## Nowcasting {.words}
+
+Estimating world trade from ships' tracking signals, before the official figures come out.
+
+- Ready in 7 working days; official figures take two months [@arslanalp_nowcasting_2025]
+- Close match to official trade value: 0.95 correlation [@arslanalp_nowcasting_2025]
+- Covers 1,666 ports and 24 chokepoints [@arslanalp_nowcasting_2025]
+- US and China blocs: trading less with each other [@arslanalp_nowcasting_2025]
+- No clear world shift to trading within regions [@arslanalp_nowcasting_2025]
+
+# Theme check
+
+## Elevation maps
+
+::: {.grid4}
+![](../output/hormuz/blog/hormuz_elevation.webp){fig-alt="Strait of Hormuz"}
+![](../output/taiwan/blog/taiwan_elevation.webp){fig-alt="Taiwan Strait"}
+![](../output/suez/blog/suez_elevation.webp){fig-alt="Suez Canal"}
+![](../output/turkish_straits/blog/turkish_straits_elevation.webp){fig-alt="Turkish Straits"}
+![](../output/panama/blog/panama_elevation.webp){fig-alt="Panama Canal"}
+![](../output/malacca/blog/malacca_elevation.webp){fig-alt="Strait of Malacca"}
+![](../output/bab_el_mandeb/blog/bab_el_mandeb_elevation.webp){fig-alt="Bab el-Mandeb"}
+![](../output/gibraltar/blog/gibraltar_elevation.webp){fig-alt="Strait of Gibraltar"}
+![](../output/danish_straits/blog/danish_straits_elevation.webp){fig-alt="Danish Straits"}
+![](../output/south_china_sea/blog/south_china_sea_elevation.webp){fig-alt="South China Sea"}
+:::
+
+## Shipping beacons
+
+::: {.grid4}
+![](../output/hormuz/blog/hormuz_shipping_beacons.webp){fig-alt="Strait of Hormuz"}
+![](../output/taiwan/blog/taiwan_shipping_beacons.webp){fig-alt="Taiwan Strait"}
+![](../output/suez/blog/suez_shipping_beacons.webp){fig-alt="Suez Canal"}
+![](../output/turkish_straits/blog/turkish_straits_shipping_beacons.webp){fig-alt="Turkish Straits"}
+![](../output/panama/blog/panama_shipping_beacons.webp){fig-alt="Panama Canal"}
+![](../output/malacca/blog/malacca_shipping_beacons.webp){fig-alt="Strait of Malacca"}
+![](../output/bab_el_mandeb/blog/bab_el_mandeb_shipping_beacons.webp){fig-alt="Bab el-Mandeb"}
+![](../output/gibraltar/blog/gibraltar_shipping_beacons.webp){fig-alt="Strait of Gibraltar"}
+![](../output/danish_straits/blog/danish_straits_shipping_beacons.webp){fig-alt="Danish Straits"}
+![](../output/south_china_sea/blog/south_china_sea_shipping_beacons.webp){fig-alt="South China Sea"}
+:::
+
+## Ships per day
+
+::: {.grid3}
+![](../output/hormuz/blog/hormuz_traffic.webp){fig-alt="Strait of Hormuz"}
+![](../output/taiwan/blog/taiwan_traffic.webp){fig-alt="Taiwan Strait"}
+![](../output/suez/blog/suez_traffic.webp){fig-alt="Suez Canal"}
+![](../output/turkish_straits/blog/turkish_straits_traffic.webp){fig-alt="Turkish Straits"}
+![](../output/panama/blog/panama_traffic.webp){fig-alt="Panama Canal"}
+![](../output/malacca/blog/malacca_traffic.webp){fig-alt="Strait of Malacca"}
+![](../output/bab_el_mandeb/blog/bab_el_mandeb_traffic.webp){fig-alt="Bab el-Mandeb"}
+![](../output/gibraltar/blog/gibraltar_traffic.webp){fig-alt="Strait of Gibraltar"}
+![](../output/danish_straits/blog/danish_straits_traffic.webp){fig-alt="Danish Straits"}
+:::
+
+::: {.notes}
+Estimated from ship beacons [@internationalmonetaryfund_portwatch_].
+:::
+
+## Radar
+
+::: {.grid4}
+![](../output/hormuz/blog/hormuz_radar_before.webp){fig-alt="Strait of Hormuz"}
+![](../output/hormuz/blog/hormuz_radar_after.webp){fig-alt="Strait of Hormuz"}
+![](../output/taiwan/blog/taiwan_radar.webp){fig-alt="Taiwan Strait"}
+![](../output/malacca/blog/malacca_radar.webp){fig-alt="Strait of Malacca"}
+![](../output/bab_el_mandeb/blog/bab_el_mandeb_radar_before.webp){fig-alt="Bab el-Mandeb"}
+![](../output/bab_el_mandeb/blog/bab_el_mandeb_radar_during.webp){fig-alt="Bab el-Mandeb"}
+![](../output/bab_el_mandeb/blog/bab_el_mandeb_radar_now.webp){fig-alt="Bab el-Mandeb"}
+![](../output/hormuz/blog/hormuz_ships_before.webp){fig-alt="Strait of Hormuz"}
+![](../output/hormuz/blog/hormuz_ships_after.webp){fig-alt="Strait of Hormuz"}
+![](../output/hormuz/blog/hormuz_ships_change.webp){fig-alt="Strait of Hormuz"}
+![](../output/hormuz/blog/hormuz_ships_timeline.webp){fig-alt="Strait of Hormuz"}
+:::
+
+## Photos
+
+::: {.grid5}
+![](../output/suez/blog/suez_photo_lake.webp){fig-alt="Suez Canal"}
+![](../output/suez/blog/suez_photo_anchorage.webp){fig-alt="Suez Canal"}
+![](../output/turkish_straits/blog/turkish_straits_photo_bosporus.webp){fig-alt="Turkish Straits"}
+![](../output/turkish_straits/blog/turkish_straits_photo_dardanelles.webp){fig-alt="Turkish Straits"}
+![](../output/panama/blog/panama_photo_anchorage.webp){fig-alt="Panama Canal"}
+![](../output/panama/blog/panama_photo_lake.webp){fig-alt="Panama Canal"}
+![](../output/malacca/blog/malacca_photo_singapore.webp){fig-alt="Strait of Malacca"}
+![](../output/gibraltar/blog/gibraltar_photo.webp){fig-alt="Strait of Gibraltar"}
+![](../output/danish_straits/blog/danish_straits_photo_great_belt.webp){fig-alt="Danish Straits"}
+![](../output/danish_straits/blog/danish_straits_photo_oresund.webp){fig-alt="Danish Straits"}
+![](../output/south_china_sea/blog/south_china_sea_photo_scarborough.webp){fig-alt="South China Sea"}
+![](../output/south_china_sea/blog/south_china_sea_photo_second_thomas.webp){fig-alt="South China Sea"}
+![](../output/south_china_sea/blog/south_china_sea_photo_mischief_reef.webp){fig-alt="South China Sea"}
+![](../output/south_china_sea/blog/south_china_sea_photo_woody_island.webp){fig-alt="South China Sea"}
+![](../output/suez/blog/suez_ever_given.webp){fig-alt="Suez Canal"}
+:::
+
+## The rest
+
+::: {.grid3}
+![](../output/panama/blog/panama_canal_closeup.webp){fig-alt=""}
+![](../output/danish_straits/blog/danish_straits_depth_detail.webp){fig-alt=""}
+![](../output/panama/blog/panama_lake_level.webp){fig-alt=""}
+![](../output/panama/blog/panama_lake_el_nino.webp){fig-alt=""}
+:::
+
+# Leftover
+
+## Ships per day, by year {.table .scrollable}
+
+```{r}
+small("output/traffic_by_year.csv")
+```
+
+[traffic_by_year]{.file}
+
+::: {.notes}
+Estimated from ship beacons [@internationalmonetaryfund_portwatch_].
+:::
+
+## World ship signals
+
+![](../output/intro/blog/lanes_world_signals.webp){fig-alt="Intro: World ship signals"}
+
+[lanes_world_signals]{.file}
+
+## Asia shipping lanes, drawn
+
+![](../output/intro/blog/lanes_asia_lines.webp){fig-alt="Intro: Asia shipping lanes, drawn"}
+
+[lanes_asia_lines]{.file}
+
+## Asia ship signals
+
+![](../output/intro/blog/lanes_asia_signals.webp){fig-alt="Intro: Asia ship signals"}
+
+[lanes_asia_signals]{.file}
+
+## World shipping lanes, drawn
+
+![](../output/intro/blog/lanes_world_lines.webp){fig-alt="Intro: World shipping lanes, drawn"}
+
+[lanes_world_lines]{.file}
+
+## Share of sea imports, by value {.table .scrollable}
+
+```{r}
+small("output/intro/dependency_by_value.csv")
+```
+
+[dependency_by_value]{.file}
+
+## Share of sea imports, by weight {.table .scrollable}
+
+```{r}
+small("output/intro/dependency_by_weight.csv")
+```
+
+[dependency_by_weight]{.file}
+
+## Read these maps with care {.words}
+
+- Ships can turn their beacons off
+- Fewer beacons may not mean fewer ships
+- Free, public data only; better data costs money
+- Best: blend beacons, radar and port records
+
+::: {.notes}
+Most of the ship maps and counts here come from beacons, the radio signals that ships send to report who and where they are. Captains and shipping companies can turn them off, and signals can be jammed or faked. The gap is widest where ships are under attack: Hormuz, the Red Sea, the Black Sea.
+
+Private companies sell fuller beacon data and sharper satellite images, at considerable cost.
+
+Beacons show routes, radar finds ships that have gone dark, and port records show what arrived. Together they show how shipping adjusts to war, drought and other outside shocks.
+
+An example from the Red Sea: in October 2026, an estimated 212 of 426 container ship crossings of Bab el-Mandeb were made with tracking off (Al Jazeera, December 5, 2026).
+
+In this deck, radar is used for Hormuz, Taiwan, Malacca and Bab el-Mandeb. Radar has limits too: it passes over only every few days, and it shows a ship but not its name.
+
+Treat the numbers as estimates. Trust the direction and the pattern more than the exact count.
+:::
+
+## Ships by radar, before
+
+![](../output/hormuz/blog/hormuz_ships_before.webp){fig-alt="Strait of Hormuz: Ships by radar, before"}
+
+[hormuz_ships_before]{.file}
+
+## Ships by radar, after
+
+![](../output/hormuz/blog/hormuz_ships_after.webp){fig-alt="Strait of Hormuz: Ships by radar, after"}
+
+[hormuz_ships_after]{.file}
+
+## Elevation
+
+![](../output/hormuz/blog/hormuz_elevation.webp){fig-alt="Strait of Hormuz: Elevation"}
+
+[hormuz_elevation]{.file}
+
+## Elevation
+
+![](../output/taiwan/blog/taiwan_elevation.webp){fig-alt="Taiwan Strait: Elevation"}
+
+[taiwan_elevation]{.file}
+
+## Elevation
+
+![](../output/suez/blog/suez_elevation.webp){fig-alt="Suez Canal: Elevation"}
+
+[suez_elevation]{.file}
+
+## Elevation
+
+![](../output/turkish_straits/blog/turkish_straits_elevation.webp){fig-alt="Turkish Straits: Elevation"}
+
+[turkish_straits_elevation]{.file}
+
+## Elevation
+
+![](../output/panama/blog/panama_elevation.webp){fig-alt="Panama Canal: Elevation"}
+
+[panama_elevation]{.file}
+
+## Elevation
+
+![](../output/malacca/blog/malacca_elevation.webp){fig-alt="Strait of Malacca: Elevation"}
+
+[malacca_elevation]{.file}
+
+## Elevation
+
+![](../output/bab_el_mandeb/blog/bab_el_mandeb_elevation.webp){fig-alt="Bab el-Mandeb: Elevation"}
+
+[bab_el_mandeb_elevation]{.file}
+
+## Elevation
+
+![](../output/gibraltar/blog/gibraltar_elevation.webp){fig-alt="Strait of Gibraltar: Elevation"}
+
+[gibraltar_elevation]{.file}
+
+## Elevation
+
+![](../output/danish_straits/blog/danish_straits_elevation.webp){fig-alt="Danish Straits: Elevation"}
+
+[danish_straits_elevation]{.file}
+
+## Elevation
+
+![](../output/south_china_sea/blog/south_china_sea_elevation.webp){fig-alt="South China Sea: Elevation"}
+
+[south_china_sea_elevation]{.file}
+
+<!-- cut December 29, 2026; the Strait of Dover took its place -->
+
+# South China Sea {.place background-image="../output/south_china_sea/south_china_sea_section.webp" background-size="contain" background-color="#071a2f"}
+
+::: {.notes}
+Darker blue is deeper water; the color changes at 50, 100, 200 and 1,000 m.
+:::
+
+## Facts {.words}
+
+- What passes: more than 64% of China's sea imports by value [@zhao_impacts_2026]
+- Another way around: the Makassar and Lombok straits, about 4 more days
+- Main threat: China and the Philippines clash over disputed reefs
+
+## Shipping beacons
+
+![](../output/south_china_sea/blog/south_china_sea_shipping_beacons.webp){fig-alt="South China Sea: Shipping beacons"}
+
+[south_china_sea_shipping_beacons]{.file}
+
+## The reef China guards
+
+![](../output/south_china_sea/blog/south_china_sea_photo_scarborough.webp){fig-alt="South China Sea: Photo: Scarborough Shoal"}
+
+[south_china_sea_photo_scarborough]{.file}
+
+::: {.notes}
+Why it matters: China controls it without building on it. Its coast guard has kept a constant presence and decided who gets into the lagoon since 2012. It is about 220 kilometers from the Philippines, which also claims it.
+
+Look for: a bare reef with no island on it. The only way in is the gap at the lower right corner. China put a floating barrier across it in April 2026.
+
+A 2016 tribunal ruled that China was wrong to keep Filipino fishermen out. Source: [Wikipedia](https://en.wikipedia.org/wiki/Scarborough_Shoal).
+:::
+
+## The shipwreck that holds a reef
+
+![](../output/south_china_sea/blog/south_china_sea_photo_second_thomas.webp){fig-alt="South China Sea: Photo: Second Thomas Shoal"}
+
+[south_china_sea_photo_second_thomas]{.file}
+
+::: {.notes}
+Why it matters: this one is held by the Philippines, not China. In 1999 the Philippines ran an old warship, the Sierra Madre, aground here on purpose. A few marines still live on it.
+
+China's ships try to stop its supplies, and blocked a supply mission in September 2026. This is one of the likeliest places for a clash.
+
+Look for: no island and no buildings. The ship is only 100 meters long, a speck at this scale. Sources: [Wikipedia](https://en.wikipedia.org/wiki/Second_Thomas_Shoal), [USNI News](https://news.usni.org/2026/09/25/chinese-cutters-warships-block-philippine-resupply-mission-to-second-thomas-shoal).
+:::
+
+## The island China built
+
+![](../output/south_china_sea/blog/south_china_sea_photo_mischief_reef.webp){fig-alt="South China Sea: Photo: Mischief Reef"}
+
+[south_china_sea_photo_mischief_reef]{.file}
+
+::: {.notes}
+Why it matters: China built this island. The reef was under water at high tide until China piled sand on it from 2013 to 2016. It is now a military base.
+
+Look for: the long runway on the upper left, buildings along the top, and ships sheltering in the lagoon.
+
+The law: under the UN Law of the Sea, an island must be naturally formed. A man-made one gives no rights to the sea around it. In 2016 a tribunal ruled that this reef lies in the Philippines' zone and that China broke the law by building here. China rejects the ruling. Sources: [Wikipedia on the reef](https://en.wikipedia.org/wiki/Mischief_Reef) and [on the ruling](https://en.wikipedia.org/wiki/South_China_Sea_Arbitration).
+:::
+
+## China's headquarters at sea
+
+![](../output/south_china_sea/blog/south_china_sea_photo_woody_island.webp){fig-alt="South China Sea: Photo: Woody Island"}
+
+[south_china_sea_photo_woody_island]{.file}
+
+::: {.notes}
+Why it matters: this is China's headquarters in the South China Sea. Unlike Mischief Reef, it is a natural island, which China has enlarged. China has held it since 1956. Vietnam and Taiwan also claim it.
+
+Look for: the runway, 2.7 kilometers long, and the harbors on the left. China has also put anti-aircraft missiles here. Sources: [Wikipedia](https://en.wikipedia.org/wiki/Woody_Island_(South_China_Sea)), [CSIS](https://amti.csis.org/paracels-beijings-other-buildup/).
+:::
+
+# References
+
+::: {#refs}
+:::

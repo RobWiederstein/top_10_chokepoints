@@ -1,0 +1,1000 @@
+---
+title: "10 Global Shipping Chokepoints"
+author: "Rob Wiederstein"
+date: 2026-12-28
+date-format: "MMM D, YYYY"
+title-slide-attributes:
+  data-background-image: ../output/intro/title_background.png
+  data-background-size: cover
+  data-background-color: "#071a2f"
+lang: en
+format:
+  revealjs:
+    width: 1600
+    height: 1000
+    slide-number: c/t
+    embed-resources: true
+    margin: 0.02
+    css: [slides.css, publish.css]
+    include-after-body: skip_intro.html
+bibliography: ../chokepoints.bib
+csl: ../ieee.csl
+execute:
+  echo: false
+knitr:
+  opts_knit:
+    root.dir: ..
+---
+
+```{r}
+source("R/place_facts.R")
+small <- function(file) knitr::kable(read.csv(file, check.names = FALSE), format.args = list(big.mark = ","))
+```
+
+# Intro {.overview-only visibility="uncounted"}
+
+<!-- shown only in the overview, where it heads the opening slides; skip_intro.html steps over it in the talk -->
+
+## Where the world's ships squeeze through {.opener background-image="../output/intro/world_beacons_dark.png" background-size="cover" background-color="#071a2f"}
+
+::: {.notes}
+Each bright line is made of signals from commercial ships, 2015 to early 2021. The ten dots are the places in this talk.
+
+Say nothing for a few seconds. Then ask: where do the lines pinch?
+:::
+
+## The world runs on ships
+
+![](../output/intro/blog/trade_by_sea.webp){fig-alt="One hundred shipping containers standing for world trade by weight. More than 80 are blue, for goods that go by sea; the rest are gray"}
+
+[trade_by_sea]{.file}
+
+::: {.notes}
+More than 80 percent of the world's traded goods, by weight, go by sea. Trucks, trains, pipelines and planes share the rest.
+
+- That was 12.3 billion tons in 2025, or about 1.5 tons for every person on Earth.
+- By value the share is lower, because planes carry small, expensive things.
+
+So when a narrow place closes, it touches nearly everything.
+
+Source: UN Trade and Development (UNCTAD), Review of Maritime Transport 2026. The tons per person is our arithmetic, using 8.2 billion people.
+:::
+
+## Each long box is one truckload {.photo background-image="../output/intro/container_ship_scale.webp" background-size="cover"}
+
+::: {.notes}
+Every long box on this ship is 40 feet, the size of the trailer behind a semi truck. Picture the line of trucks it would take to empty it. That is one ship.
+
+The ship: Rio Madeira, built in 2009 for the German line Hamburg Süd.
+
+- 286 meters long (940 feet), about three football fields; 40 meters wide
+- Holds 5,905 containers counted as 20-footers, or about 2,950 of the long boxes
+- Up to 80,293 metric tons of cargo, fuel and supplies
+- Emptying a full one would take about 2,950 trucks: bumper to bumper, a line nearly 40 miles (63 km) long
+
+And this is a mid-size ship. The Ever Given, which blocked the Suez Canal, holds more than three times as many.
+
+Photo: Lyttelton, New Zealand, August 2020, by Bernard Spragg, public domain, from Flickr. Specs: Port of Hamburg and Wikipedia. The truck line is our arithmetic, at 70 feet a truck.
+:::
+
+## Size decides the route
+
+![](../output/intro/blog/ship_size_limits.webp){fig-alt="Three ships drawn to scale against the size limits of the Panama and Suez canals. The Rio Madeira fits both, the Ever Given fits only Suez, and a full supertanker fits neither"}
+
+[ship_size_limits]{.file}
+
+::: {.notes}
+Bigger ships carry more for less, but they need deep, wide water. So more and more trade rides in fewer ships, and the biggest ships are left with fewer routes.
+
+- The Rio Madeira fits both canals.
+- The Ever Given fits Suez but not Panama.
+- A full supertanker fits neither. It can unload part of its oil into Egypt's SUMED pipeline, or go around Africa.
+
+That is why one stuck ship, or one closed strait, matters so much.
+
+The Panama limits are for the newer, larger locks at a normal lake level; in a drought the depth is cut. Suez allows less depth for wider ships. The supertanker is a typical size, not one ship.
+
+Sources: Panama Canal Authority notice N-1-2026; Suez Canal Authority Rules of Navigation 2020, table 2; Ever Given, Wikipedia; Rio Madeira, Port of Hamburg; barrels of oil, US Energy Information Administration.
+:::
+
+## Ships named for chokepoints
+
+![](../output/intro/blog/ship_max_drafts.webp){fig-alt="Deepest draft of four ship sizes: Malaccamax 20.5 m, Suezmax 20.1 m, Baltimax 15.4 m, Neopanamax 15.2 m"}
+
+[ship_max_drafts]{.file}
+
+::: {.notes}
+"Max" means the most cargo a ship can take through one place. Owners build right up to the limit, because a bigger load costs less per ton. How deep a ship sits is called its draft.
+
+Suez: 20.1 m is only for ships up to about 50 m wide. Wider ships must sit higher: a 60 m wide supertanker is held to 16.76 m.
+
+Panama: this is the newer, larger locks at a normal lake level. In a drought the limit is cut. The older locks allow about 12 m, and that size is called "Panamax".
+
+Length matters at the two canals. Panama's newer locks take ships up to 370.33 m long, because the ship has to fit inside the lock. Suez has no locks, but ships over 400 m need special permission. Malacca and the Danish Straits are open water, and we found no length limit there. At Malacca, 333 m is a typical design length, not a limit of the strait.
+
+Sources: [Malaccamax](https://en.wikipedia.org/wiki/Malaccamax), [Baltimax](https://en.wikipedia.org/wiki/Baltimax), [Suezmax](https://en.wikipedia.org/wiki/Suezmax), [Suez Canal Authority](https://www.suezcanal.gov.eg/FlipPDFFiles/RulesOfNavigation/files/basic-html/page77.html), [Panama Canal Authority](https://pancanal.com/wp-content/uploads/2021/08/N01-2026-Vessel-Requirements_BMV.pdf).
+:::
+
+## Ships announce themselves, until they go dark {.opener background-image="../output/intro/ship_beacon_panel.webp" background-size="auto 88%" background-position="center bottom" background-color="#071a2f"}
+
+::: {.notes}
+This panel, on a ship's bridge, runs its beacon, called AIS (Automatic Identification System). Large ships on international trips must carry one.
+
+Each triangle is a nearby ship sending its own signal. The text on the right is what one of them is saying: its name, that it is a 116-meter cargo ship, and that it is headed for Novorossiysk, a Russian port on the Black Sea.
+
+Many of the maps in this talk are made from these signals. But the captain may switch the beacon off if it puts the ship in danger, and is supposed to log when and why. In the Red Sea, the US government has advised American ships to do so.
+
+The transmitter is usually a separate box, so do not say that the ON/OFF button here stops the signal.
+
+**Read the maps with care**
+
+- Fewer beacons may not mean fewer ships. Signals can also be jammed or faked.
+- The gap is widest where ships are under attack: Hormuz, the Red Sea, the Black Sea. In October 2026, an estimated 212 of 426 container ship crossings of Bab el-Mandeb were made with tracking off (Al Jazeera, December 5, 2026).
+- Best is a blend: beacons show routes, radar finds ships that have gone dark, and port records show what arrived. This deck uses radar for Hormuz, Taiwan, Malacca and Bab el-Mandeb. Radar passes over only every few days, and shows a ship but not its name.
+- Everything here is free, public data. Private companies sell fuller data at considerable cost.
+- Trust the direction and the pattern more than the exact count.
+
+Photo: Clipper, Wikimedia Commons, CC BY 2.5. Rules: International Maritime Organization, resolution A.1106(29). Red Sea advice: US Maritime Administration, advisory 2024-008.
+:::
+
+## Who runs the ships
+
+![](../output/intro/blog/shipping_companies.webp){fig-alt="Lollipop chart of the ten most valuable publicly traded shipping companies: Maersk 45 billion dollars, COSCO Shipping 42, Hapag-Lloyd 25, China Merchants Energy 19, NYK Line 18, Evergreen 17, HMM 17, SITC 15, Mitsui O.S.K. Lines 15, COSCO Shipping Energy 14"}
+
+[shipping_companies]{.file}
+
+::: {.notes}
+These are the ten most valuable shipping companies on the stock market. All ten are based in Europe or Asia.
+
+- Most carry containers. China Merchants Energy and COSCO Shipping Energy are mainly oil tankers.
+- MSC, of Switzerland, is private, so it has no stock price. It runs the largest container fleet: 7.56 million 20-foot containers, about 22% of the world's.
+- CMA CGM, of France, ranks third by fleet and is private too.
+- Evergreen ran the Ever Given, the ship that blocked Suez.
+
+Stock values move every day. Ports, logistics and cruise companies are left out.
+
+Sources: CompaniesMarketCap, Yahoo Finance and company reports, December 28, 2026. Fleet sizes: Alphaliner, from El Estrecho Digital, December 27, 2026.
+:::
+
+## Trade dependencies on a map [@verschuur_systemic_2025] {#trade-dependencies-on-a-map}
+
+![](../output/intro/blog/chokepoint_network_map.webp){fig-alt="Intro: Trade dependencies on a map"}
+
+[chokepoint_network_map]{.file}
+
+## Who depends on which chokepoint [@verschuur_systemic_2025] {#who-depends-on-which-chokepoint}
+
+![](../output/intro/blog/chokepoint_network.webp){fig-alt="Intro: Who depends on which chokepoint"}
+
+[chokepoint_network]{.file}
+
+## Oxford: what blocked chokepoints cost [@verschuur_systemic_2025] {#oxford-what-blocked-chokepoints-cost}
+
+![](../output/intro/blog/trade_at_risk.webp){fig-alt="Lollipop chart of trade expected to be disrupted in an average year: Bab el-Mandeb 58 billion dollars, Suez 44, Taiwan 37, Malacca 13, Panama 11, Turkish Straits 4.1, Hormuz 1.9, Gibraltar 0.8, Dover 0.5, Danish Straits about 0"}
+
+[trade_at_risk]{.file}
+
+::: {.notes}
+From researchers at Oxford [@verschuur_systemic_2025]. Across all 24 chokepoints they studied, \$191 billion of trade is expected to be disrupted in an average year, and the losses come to about \$13 billion.
+
+This is a long-run average, from how often each place has had trouble and how much trade passes. It was published in November 2025, before the Iran war, so Hormuz ranks low.
+
+Ships carry 80% of world trade by volume and 50% by value. The threats counted are war, piracy, terrorism, accidents and weather.
+:::
+
+## What could go wrong, and where [@verschuur_systemic_2025] {#what-could-go-wrong-and-where}
+
+![](../output/intro/blog/threat_grid.webp){fig-alt="Grid of ten chokepoints and eight threats, shaded by trade expected to be disrupted in an average year. Conflict between countries is largest at Suez and Bab el-Mandeb, cyclones at Taiwan, piracy at Malacca and drought at Panama"}
+
+[threat_grid]{.file}
+
+::: {.notes}
+The Oxford study scores eight threats at each chokepoint [@verschuur_systemic_2025].
+
+People cause the first five: conflict between countries, regional conflict (fighting inside a country near the strait), piracy, terrorism and blockage, when a ship gets stuck like the Ever Given. Nature causes the last three: cyclones, drought and earthquakes. Most of the dark squares are on the people side.
+
+- Suez and Bab el-Mandeb: conflict between countries.
+- Taiwan Strait: cyclones come first, then conflict. Storms are frequent but short.
+- Malacca: piracy.
+- Panama: conflict and drought. Drought and earthquakes were counted only for Panama.
+- Danish Straits: close to nothing in this study. Dover is also low, about \$0.5 billion a year.
+
+These are averages from past events. Conflicts between countries are counted only through 2014, so Hormuz looks much safer here than it is now.
+:::
+
+# Strait of Hormuz {.place background-image="../output/hormuz/hormuz_section.webp" background-size="contain" background-color="#071a2f"}
+
+::: {.notes}
+Darker blue is deeper water; the color changes at 50, 100, 200 and 1,000 m.
+:::
+
+## Facts {.facts}
+
+```{r}
+place_facts("Strait of Hormuz")
+```
+
+## Oil terminals in the Persian Gulf
+
+![](../output/hormuz/blog/persian_gulf_oil_terminals.webp){fig-alt="Persian Gulf: ports with oil terminals, sized by tanker visits"}
+
+[persian_gulf_oil_terminals]{.file}
+
+::: {.notes}
+Average tanker visits a year, 2019–2025, from ship beacons [@internationalmonetaryfund_portwatch_]. Iran is likely undercounted: many of its tankers go dark. Dots show visits, not oil, and include gas and chemical tankers. Terminals picked by hand.
+:::
+
+## Shipping beacons
+
+![](../output/hormuz/blog/hormuz_shipping_beacons.webp){fig-alt="Strait of Hormuz: Shipping beacons"}
+
+[hormuz_shipping_beacons]{.file}
+
+## Attacks on ships
+
+![](../output/hormuz/blog/hormuz_strikes.webp){fig-alt="Strait of Hormuz: Attacks on ships"}
+
+[hormuz_strikes]{.file}
+
+## Attacks on ships, by week
+
+![](../output/hormuz/blog/hormuz_strikes_weekly.webp){fig-alt="Strait of Hormuz: Attacks on ships, by week"}
+
+[hormuz_strikes_weekly]{.file}
+
+## Ships per day
+
+![](../output/hormuz/blog/hormuz_traffic.webp){fig-alt="Strait of Hormuz: Ships per day"}
+
+[hormuz_traffic]{.file}
+
+::: {.notes}
+Estimated from ship beacons [@internationalmonetaryfund_portwatch_].
+:::
+
+## Radar, before
+
+![](../output/hormuz/blog/hormuz_radar_before.webp){fig-alt="Strait of Hormuz: Radar, before"}
+
+[hormuz_radar_before]{.file}
+
+## Radar, after
+
+![](../output/hormuz/blog/hormuz_radar_after.webp){fig-alt="Strait of Hormuz: Radar, after"}
+
+[hormuz_radar_after]{.file}
+
+## Ships by radar, change
+
+![](../output/hormuz/blog/hormuz_ships_change.webp){fig-alt="Strait of Hormuz: Ships by radar, change"}
+
+[hormuz_ships_change]{.file}
+
+## Ships by radar, timeline
+
+![](../output/hormuz/blog/hormuz_ships_timeline.webp){fig-alt="Strait of Hormuz: Ships by radar, timeline"}
+
+[hormuz_ships_timeline]{.file}
+
+## Natural gas prices
+
+![](../output/hormuz/blog/hormuz_gas_prices.webp){fig-alt="Strait of Hormuz: Natural gas prices in Asia and the US"}
+
+[hormuz_gas_prices]{.file}
+
+# Taiwan Strait {.place background-image="../output/taiwan/taiwan_section.webp" background-size="contain" background-color="#071a2f"}
+
+::: {.notes}
+Darker blue is deeper water; the color changes at 50, 100, 200 and 1,000 m.
+:::
+
+## Facts {.facts}
+
+```{r}
+place_facts("Taiwan Strait")
+```
+
+## Shipping beacons
+
+![](../output/taiwan/blog/taiwan_shipping_beacons.webp){fig-alt="Taiwan Strait: Shipping beacons"}
+
+[taiwan_shipping_beacons]{.file}
+
+## Ships per day
+
+![](../output/taiwan/blog/taiwan_traffic.webp){fig-alt="Taiwan Strait: Ships per day"}
+
+[taiwan_traffic]{.file}
+
+::: {.notes}
+Estimated from ship beacons [@internationalmonetaryfund_portwatch_].
+:::
+
+## Radar
+
+![](../output/taiwan/blog/taiwan_radar.webp){fig-alt="Taiwan Strait: Radar"}
+
+[taiwan_radar]{.file}
+
+# Suez Canal {.place background-image="../output/suez/suez_section.webp" background-size="contain" background-color="#071a2f"}
+
+::: {.notes}
+Darker blue is deeper water; the color changes at 50, 100, 200 and 1,000 m.
+:::
+
+## Facts {.facts}
+
+```{r}
+place_facts("Suez Canal")
+```
+
+## Shipping beacons
+
+![](../output/suez/blog/suez_shipping_beacons.webp){fig-alt="Suez Canal: Shipping beacons"}
+
+[suez_shipping_beacons]{.file}
+
+## Ships per day
+
+![](../output/suez/blog/suez_traffic.webp){fig-alt="Suez Canal: Ships per day"}
+
+[suez_traffic]{.file}
+
+::: {.notes}
+Estimated from ship beacons [@internationalmonetaryfund_portwatch_].
+:::
+
+## Where ships wait their turn
+
+![](../output/suez/blog/suez_photo_lake.webp){fig-alt="Suez Canal: Photo: lake"}
+
+[suez_photo_lake]{.file}
+
+::: {.notes}
+Great Bitter Lake is the wide water partway along the Suez Canal where ships can anchor and let others pass, since much of the canal is one-way for large ships.
+:::
+
+## The Suez anchorage
+
+![](../output/suez/blog/suez_photo_anchorage.webp){fig-alt="Suez Canal: Photo: anchorage"}
+
+[suez_photo_anchorage]{.file}
+
+::: {.notes}
+At this anchorage, ships from the Red Sea wait for their convoy north through the canal. Look for the small specks: most are ships. A crowd can mean the canal is blocked; very few can mean ships are avoiding the Red Sea.
+:::
+
+## The ship that blocked the canal
+
+![](../output/suez/blog/suez_ever_given.webp){fig-alt="Suez Canal: Photo: Ever Given"}
+
+[suez_ever_given]{.file}
+
+::: {.notes}
+The Ever Given, a 400-meter container ship, ran aground in high winds and blocked the canal from March 23 to 29, 2021, about six days. By March 28, 369 ships were waiting. It held up an estimated \$9.6 billion in goods a day and cost Egypt \$14–15 million a day. The insurer Allianz put the cost to world trade at \$6–10 billion a week [@russon_cost_2021].
+:::
+
+# Turkish Straits {.place background-image="../output/turkish_straits/turkish_straits_section.webp" background-size="contain" background-color="#071a2f"}
+
+::: {.notes}
+Darker blue is deeper water; the color changes at 50, 100, 200 and 1,000 m.
+:::
+
+## Facts {.facts}
+
+```{r}
+place_facts("Turkish Straits")
+```
+
+## Shipping beacons
+
+![](../output/turkish_straits/blog/turkish_straits_shipping_beacons.webp){fig-alt="Turkish Straits: Shipping beacons"}
+
+[turkish_straits_shipping_beacons]{.file}
+
+## Ships per day
+
+![](../output/turkish_straits/blog/turkish_straits_traffic.webp){fig-alt="Turkish Straits: Ships per day"}
+
+[turkish_straits_traffic]{.file}
+
+::: {.notes}
+Estimated from ship beacons [@internationalmonetaryfund_portwatch_].
+:::
+
+## Black Sea ships moved to the coast
+
+![](../output/turkish_straits/blog/black_sea_ships_change.webp){fig-alt="Black Sea: change in ship crossings from November 2025 to November 2026; fewer on the open sea, more along the western and southern coasts"}
+
+[black_sea_ships_change]{.file}
+
+[Shows only ships with beacons on.]{.caution}
+
+::: {.notes}
+In a year, beacon signals nearly vanished from the open Black Sea, and many of the ships we can still see moved to the coast.
+
+Cargo ships and tankers only, November 2025 compared with November 2026. Traffic seen by beacon fell by about half. The share more than 30 km from land dropped from 56% to 13%.
+
+The numbers are counts, not percents: how many more or fewer times ships crossed each square of 1 km in the month. Ships that turn off their beacons, or are jammed, do not show.
+
+The map cannot show which side is hurt more. Russia's side probably looks emptier than it is, because oil still leaves Novorossiysk. Odesa is white because the data showed almost no ships there even in 2025.
+
+Data: European Maritime Safety Agency route density map, from EMODnet [@europeanmaritimesafetyagency_emsa_2019].
+:::
+
+## The shipping lane through Istanbul
+
+![](../output/turkish_straits/blog/turkish_straits_photo_bosporus.webp){fig-alt="Turkish Straits: Photo: Bosporus"}
+
+[turkish_straits_photo_bosporus]{.file}
+
+::: {.notes}
+Why it matters: every ship going in or out of the Black Sea has to pass through the middle of Istanbul. That includes tankers and grain ships. The channel is only 700 meters wide at its narrowest, and ships have to make sharp turns.
+
+Look for: the city crowding both shores, two of the bridges, and the ships threading between them. Source: [Wikipedia](https://en.wikipedia.org/wiki/Bosporus).
+:::
+
+## The second gate to the Black Sea
+
+![](../output/turkish_straits/blog/turkish_straits_photo_dardanelles.webp){fig-alt="Turkish Straits: Photo: Dardanelles"}
+
+[turkish_straits_photo_dardanelles]{.file}
+
+::: {.notes}
+Why it matters: this is the other half of the trip. A ship that clears Istanbul still has to pass here, where the water narrows to about 1.2 kilometers.
+
+Turkey controls both gates. Under a 1936 treaty, merchant ships pass freely in peacetime, but Turkey can close the straits to warships in a war.
+
+Look for: the tight squeeze beside the town of Çanakkale, and the white wakes of ships lined up to go through. Sources: Wikipedia on the [straits](https://en.wikipedia.org/wiki/Turkish_straits) and the [treaty](https://en.wikipedia.org/wiki/Montreux_Convention_Regarding_the_Regime_of_the_Straits).
+:::
+
+# Panama Canal {.place background-image="../output/panama/panama_section.webp" background-size="contain" background-color="#071a2f"}
+
+::: {.notes}
+Darker blue is deeper water; the color changes at 50, 100, 200 and 1,000 m.
+:::
+
+## Facts {.facts}
+
+```{r}
+place_facts("Panama Canal")
+```
+
+## Canal close-up
+
+![](../output/panama/blog/panama_canal_closeup.webp){fig-alt="Panama Canal: Canal close-up"}
+
+[panama_canal_closeup]{.file}
+
+## The climb over Panama
+
+![](../output/panama/blog/panama_side_view.webp){fig-alt="Panama Canal from the side: three steps up at Gatun Locks to a lake 26 m above the sea, one step down at Pedro Miguel and two at Miraflores"}
+
+[panama_side_view]{.file}
+
+::: {.notes}
+Ships are lifted 26 m (85 feet) to Gatun Lake at Gatun Locks, then lowered 9.4 m (31 feet) at Pedro Miguel and 16.5 m (54 feet) at Miraflores. The Pacific has large tides, so the drop at Miraflores changes from about 13 to 20 m. Sources: [Panama Canal locks](https://en.wikipedia.org/wiki/Panama_Canal_locks); hills from Copernicus land heights.
+
+The lake water does the lifting. No pumps: water runs downhill into the locks and out to sea. That is why a low lake means fewer ships.
+
+These are the older locks. The newer, larger locks, opened in 2016, also take three steps on each side, but on the Pacific side they skip Miraflores Lake.
+
+The hills are the highest ground within 300 m of the canal. The water is drawn about 16 m deep, the lake at its usual level.
+:::
+
+## Shipping beacons
+
+![](../output/panama/blog/panama_shipping_beacons.webp){fig-alt="Panama Canal: Shipping beacons"}
+
+[panama_shipping_beacons]{.file}
+
+## Ships per day
+
+![](../output/panama/blog/panama_traffic.webp){fig-alt="Panama Canal: Ships per day"}
+
+[panama_traffic]{.file}
+
+::: {.notes}
+Estimated from ship beacons [@internationalmonetaryfund_portwatch_].
+:::
+
+## Gatun Lake level
+
+![](../output/panama/blog/panama_lake_level.webp){fig-alt="Panama Canal: Gatun Lake level"}
+
+[panama_lake_level]{.file}
+
+## Gatun Lake and El Niño
+
+![](../output/panama/blog/panama_lake_el_nino.webp){fig-alt="Panama Canal: Gatun Lake and El Niño"}
+
+[panama_lake_el_nino]{.file}
+
+## Waiting to cross Panama
+
+![](../output/panama/blog/panama_photo_anchorage.webp){fig-alt="Panama Canal: Photo: anchorage"}
+
+[panama_photo_anchorage]{.file}
+
+::: {.notes}
+Why it matters: this is the line for the canal, on the Pacific side. Up to 90 ships waiting, counting both ends, is normal. More than that means trouble, such as a drought.
+
+Look for: the small specks, which are mostly ships at anchor. The canal entrance is at the top, beside the thin strip of road running out to sea. Source: [Panama Canal Authority](https://pancanal.com/en/panama-canal-faces-high-demand-of-vessels/).
+:::
+
+## The lake that runs the canal
+
+![](../output/panama/blog/panama_photo_lake.webp){fig-alt="Panama Canal: Photo: lake"}
+
+[panama_photo_lake]{.file}
+
+::: {.notes}
+Why it matters: ships cross Panama on a man-made lake, about 26 meters (85 feet) above the sea. Locks lift them up to it and lower them down the other side.
+
+Each trip through the older locks uses about 50 million gallons of fresh water. When rain is short, the lake drops and fewer ships can cross.
+
+Look for: the two sets of locks at the top, older on the left and newer on the right, and the ships strung out across the lake. Source: [WaterWorld](https://www.waterworld.com/smart-water-utility/article/55142313/leveraging-data-to-optimize-shipping-through-the-panama-canal-while-protecting-local-water-supply).
+:::
+
+# Strait of Malacca {.place background-image="../output/malacca/malacca_section.webp" background-size="contain" background-color="#071a2f"}
+
+::: {.notes}
+Darker blue is deeper water; the color changes at 50, 100, 200 and 1,000 m.
+:::
+
+## Facts {.facts}
+
+```{r}
+place_facts("Strait of Malacca")
+```
+
+## Shipping beacons
+
+![](../output/malacca/blog/malacca_shipping_beacons.webp){fig-alt="Strait of Malacca: Shipping beacons"}
+
+[malacca_shipping_beacons]{.file}
+
+## Bottom profile
+
+![](../output/malacca/blog/malacca_side_view.webp){fig-alt="Bottom profile of the Strait of Malacca: the sea floor rises close to the 24 m a loaded supertanker needs at One Fathom Bank and just east of Singapore"}
+
+[malacca_side_view]{.file}
+
+::: {.notes}
+A full supertanker sits about 20.5 m deep. Ships that deep must keep at least 3.5 m of water under them the whole way, so they need 24 m. The shallowest point is usually given as 25 m. The biggest tankers that fit are called "Malaccamax". Sources: [Malaccamax](https://en.wikipedia.org/wiki/Malaccamax), [rules for the straits](https://www.gac.com/hot-port-news/rules-for-navigating-through-the-straits-of-malacca-and-singapore).
+
+Look for: the two high spots, One Fathom Bank off Malaysia, and another just east of Singapore.
+
+The sea floor is from a world depth map, one reading about every 450 m, taking the deepest water within about 1 km of the lane. It shows 27 to 29 m at the two high spots, a little deeper than the published 25 m. It is not a chart for sailing, and tides are left out.
+:::
+
+## Ships per day
+
+![](../output/malacca/blog/malacca_traffic.webp){fig-alt="Strait of Malacca: Ships per day"}
+
+[malacca_traffic]{.file}
+
+::: {.notes}
+Estimated from ship beacons [@internationalmonetaryfund_portwatch_].
+:::
+
+## Radar
+
+![](../output/malacca/blog/malacca_radar.webp){fig-alt="Strait of Malacca: Radar"}
+
+[malacca_radar]{.file}
+
+## The world's biggest gas station for ships
+
+![](../output/malacca/blog/malacca_photo_singapore.webp){fig-alt="Strait of Malacca: Photo: Singapore"}
+
+[malacca_photo_singapore]{.file}
+
+::: {.notes}
+Why it matters: Singapore sells more ship fuel than any other port. It is also the busiest place for moving containers from one ship to another. It handled a record 44.7 million container units in 2025.
+
+Look for: the crowd of ships at anchor off the city, and the moving ships in the lane farther out. Trouble here would hold up far more than Singapore's own trade. Sources: [Maritime and Port Authority of Singapore](https://www.mpa.gov.sg/media-centre/details/singapore-posts-record-port-performance-in-2025-and-develops-future-readiness-through-industry-collaborations-for-2026), [Ministry of Transport](https://www.mot.gov.sg/what-we-do/maritime/global-maritime-hub/).
+:::
+
+# Bab el-Mandeb {.place background-image="../output/bab_el_mandeb/bab_el_mandeb_section.webp" background-size="contain" background-color="#071a2f"}
+
+::: {.notes}
+Darker blue is deeper water; the color changes at 50, 100, 200 and 1,000 m.
+:::
+
+## Facts {.facts}
+
+```{r}
+place_facts("Bab el-Mandeb")
+```
+
+## Shipping beacons
+
+![](../output/bab_el_mandeb/blog/bab_el_mandeb_shipping_beacons.webp){fig-alt="Bab el-Mandeb: Shipping beacons"}
+
+[bab_el_mandeb_shipping_beacons]{.file}
+
+## Ships per day
+
+![](../output/bab_el_mandeb/blog/bab_el_mandeb_traffic.webp){fig-alt="Bab el-Mandeb: Ships per day"}
+
+[bab_el_mandeb_traffic]{.file}
+
+::: {.notes}
+Estimated from ship beacons [@internationalmonetaryfund_portwatch_].
+:::
+
+## Attacks on ships, by month
+
+![](../output/bab_el_mandeb/blog/bab_el_mandeb_strikes_monthly.webp){fig-alt="Bab el-Mandeb: Attacks on ships, by month"}
+
+[bab_el_mandeb_strikes_monthly]{.file}
+
+## Middle East alerts, by week
+
+![](../output/intro/blog/ship_alerts_weekly.webp){fig-alt="Alerts to ships in the Middle East by week in 2026: attacks, other warnings and advisories"}
+
+[ship_alerts_weekly]{.file}
+
+::: {.notes}
+This covers the Gulf, the Red Sea and nearby waters together, so it includes Hormuz as well as Bab el-Mandeb. The data does not say which alert came from where.
+
+Source: UKMTO, British navy.
+:::
+
+## Radar, before
+
+![](../output/bab_el_mandeb/blog/bab_el_mandeb_radar_before.webp){fig-alt="Bab el-Mandeb: Radar, before"}
+
+[bab_el_mandeb_radar_before]{.file}
+
+## Radar, during
+
+![](../output/bab_el_mandeb/blog/bab_el_mandeb_radar_during.webp){fig-alt="Bab el-Mandeb: Radar, during"}
+
+[bab_el_mandeb_radar_during]{.file}
+
+## Radar, now
+
+![](../output/bab_el_mandeb/blog/bab_el_mandeb_radar_now.webp){fig-alt="Bab el-Mandeb: Radar, now"}
+
+[bab_el_mandeb_radar_now]{.file}
+
+# Strait of Gibraltar {.place background-image="../output/gibraltar/gibraltar_section.webp" background-size="contain" background-color="#071a2f"}
+
+::: {.notes}
+Darker blue is deeper water; the color changes at 50, 100, 200 and 1,000 m.
+:::
+
+## Facts {.facts}
+
+```{r}
+place_facts("Strait of Gibraltar")
+```
+
+## Shipping beacons
+
+![](../output/gibraltar/blog/gibraltar_shipping_beacons.webp){fig-alt="Strait of Gibraltar: Shipping beacons"}
+
+[gibraltar_shipping_beacons]{.file}
+
+## Ships per day
+
+![](../output/gibraltar/blog/gibraltar_traffic.webp){fig-alt="Strait of Gibraltar: Ships per day"}
+
+[gibraltar_traffic]{.file}
+
+::: {.notes}
+Estimated from ship beacons [@internationalmonetaryfund_portwatch_].
+:::
+
+## Two continents, 14 kilometers apart
+
+![](../output/gibraltar/blog/gibraltar_photo.webp){fig-alt="Strait of Gibraltar: Photo"}
+
+[gibraltar_photo]{.file}
+
+::: {.notes}
+Why it matters: this is the only natural way between the Atlantic and the Mediterranean. Europe is at the top and Africa is at the bottom.
+
+Look for: ships and their wakes in the middle, and the big port on the Moroccan shore, at the bottom left. That is Tanger Med, the largest container port in Africa and the Mediterranean. Source: [Baird Maritime](https://www.bairdmaritime.com/shipping/ports/moroccos-tanger-med-port-posts-strong-2025-growth-maintains-leading-position).
+:::
+
+# Danish Straits {.place background-image="../output/danish_straits/danish_straits_section.webp" background-size="contain" background-color="#071a2f"}
+
+::: {.notes}
+Darker blue is deeper water; the color changes at 50, 100, 200 and 1,000 m.
+:::
+
+## Facts {.facts}
+
+```{r}
+place_facts("Danish Straits")
+```
+
+## Shallow water in detail
+
+![](../output/danish_straits/blog/danish_straits_depth_detail.webp){fig-alt="Danish Straits: Shallow water in detail"}
+
+[danish_straits_depth_detail]{.file}
+
+## Bottom profiles
+
+![](../output/danish_straits/blog/danish_straits_side_view.webp){fig-alt="Bottom profiles of the two routes into the Baltic: the Oresund is too shallow for a ship 15.4 m deep, the Great Belt is just deep enough"}
+
+[danish_straits_side_view]{.file}
+
+::: {.notes}
+There are two main ways into the Baltic. The Oresund, past Copenhagen, is shorter, but only ships up to about 8 m deep can use it. Bigger ships take the Great Belt, which allows ships up to 15.4 m deep. The largest size that fits is called "Baltimax". Source: [Baltimax](https://en.wikipedia.org/wiki/Baltimax).
+
+Why it matters: Russia's big oil tankers from the Baltic have to use the Great Belt, through the middle of Denmark. A supertanker, 20.5 m deep when full, cannot leave the Baltic fully loaded.
+
+The sea floor is from a world depth map, one reading about every 450 m, taking the deepest water within about 1 km of the lane. In the Great Belt that map is too shallow in places, so those spots are drawn at the official least depth of the lane for deep ships, 17 m. They look flat on the chart. Source: [International Maritime Organization](https://wwwcdn.imo.org/localresources/en/KnowledgeCentre/IndexofIMOResolutions/MSCResolutions/MSC.332(90)%20Rev.1.pdf). It is not a chart for sailing.
+:::
+
+## Shipping beacons
+
+![](../output/danish_straits/blog/danish_straits_shipping_beacons.webp){fig-alt="Danish Straits: Shipping beacons"}
+
+[danish_straits_shipping_beacons]{.file}
+
+## Ships per day
+
+![](../output/danish_straits/blog/danish_straits_traffic.webp){fig-alt="Danish Straits: Ships per day"}
+
+[danish_straits_traffic]{.file}
+
+::: {.notes}
+Estimated from ship beacons [@internationalmonetaryfund_portwatch_].
+:::
+
+## The bridge ships must fit under
+
+![](../output/danish_straits/blog/danish_straits_photo_great_belt.webp){fig-alt="Danish Straits: Photo: Great Belt Bridge"}
+
+[danish_straits_photo_great_belt]{.file}
+
+::: {.notes}
+The Great Belt Bridge, Denmark. The suspension bridge was built from 1991 to 1998 and opened to cars in 1998.
+
+It does not open for ships. They have 65 meters (213 feet) of room under it, so the tallest ships must fold or lower their funnels to pass. Its two towers stand 254 meters above the sea.
+
+Trains cross this stretch in a tunnel, opened in 1997. Source: [Wikipedia](https://en.wikipedia.org/wiki/Great_Belt_Bridge).
+:::
+
+## The bridge that dives under the ships
+
+![](../output/danish_straits/blog/danish_straits_photo_oresund.webp){fig-alt="Danish Straits: Photo: Oresund Bridge"}
+
+[danish_straits_photo_oresund]{.file}
+
+::: {.notes}
+The Oresund Bridge, between Denmark and Sweden. Construction began in 1995, and it opened on July 1, 2000.
+
+It does not open for ships. Near Denmark the road and railway drop from a man-made island into a 4-kilometer tunnel, and most ships choose to pass over it. Ships can also go under the bridge, which has 57 meters (187 feet) of room.
+
+Why a tunnel: a tall bridge would have been in the way of planes at Copenhagen Airport. Source: [Wikipedia](https://en.wikipedia.org/wiki/%C3%98resund_Bridge).
+:::
+
+# Strait of Dover {.place background-image="../output/dover/dover_section.webp" background-size="contain" background-color="#071a2f"}
+
+::: {.notes}
+Darker blue is deeper water. The color changes at 50 m, so most of this water is shallower than that.
+:::
+
+## Facts {.facts}
+
+```{r}
+place_facts("Strait of Dover")
+```
+
+::: {.notes}
+Many of the Russian oil tankers that leave through the Danish Straits come this way next. On June 14, 2026, British forces boarded and seized the tanker Smyrtos in the English Channel, the first time the UK had seized a ship of the shadow fleet. Source: [Maritime Executive](https://maritime-executive.com/article/britain-seizes-its-first-shadow-fleet-tanker).
+:::
+
+## Shipping beacons
+
+![](../output/dover/blog/dover_shipping_beacons.webp){fig-alt="Strait of Dover: Shipping beacons. Two bright one-way lanes run side by side through the strait"}
+
+[dover_shipping_beacons]{.file}
+
+::: {.notes}
+Look for: two lanes, like a divided highway. Ships heading southwest, out to the Atlantic, keep to the English side. Ships heading northeast keep to the French side.
+
+The lanes began as a voluntary plan in 1967. After a chain of wrecks in 1971 they were made a rule, in 1977. Source: [Wikipedia](https://en.wikipedia.org/wiki/Strait_of_Dover).
+:::
+
+## Ships per day
+
+![](../output/dover/blog/dover_traffic.webp){fig-alt="Strait of Dover: Ships per day, 2019 to 2026, steady at about 155 to 175 a day on average each year"}
+
+[dover_traffic]{.file}
+
+::: {.notes}
+Estimated from ship beacons [@internationalmonetaryfund_portwatch_]. Cargo ships and tankers only, about 166 a day in 2026. The often quoted "over 400 a day" is a looser count of all commercial ships.
+:::
+
+## Two countries, 33 kilometers apart
+
+![](../output/dover/blog/dover_photo.webp){fig-alt="Strait of Dover: Photo with England at the upper left and France at the lower right"}
+
+[dover_photo]{.file}
+
+::: {.notes}
+Why it matters: this is the short way between the Atlantic and the ports of northern Europe. The other way is around Scotland.
+
+Look for: England at the upper left, with the harbor at Dover, and France at the lower right, with Calais at the edge. Most ships run along the strait, in the two lanes. The ones with long white wakes cutting across are probably ferries.
+:::
+
+# Financial Impact {.place background-image="../output/intro/blog/world_beacons_dark.webp" background-size="cover" background-color="#071a2f"}
+
+## When supply chains strain
+
+![](../output/intro/blog/supply_chain_pressure.webp){fig-alt="Line chart of supply chain pressure each month, 1998 to November 2026. It stays near zero until 2020, peaks at 4.4 in December 2021 during Covid, is near zero when the Red Sea attacks begin in late 2023, and jumps to 1.8 in April 2026 during the Iran war"}
+
+[supply_chain_pressure]{.file}
+
+::: {.notes}
+This is the New York Fed's Global Supply Chain Pressure Index. It combines sea and air shipping costs with factory reports of late deliveries, backlogs and stocks. Zero is the long-run average. The scale counts standard deviations: how far from normal a month is.
+
+**What to look for**
+
+- Covid: the peak, 4.4 in December 2021.
+- Red Sea attacks: hardly a ripple. Ships went around Africa, and goods still arrived.
+- Iran war: from 0.6 in March 2026 to 1.8 in April, the highest since July 2022. It was 1.1 in November.
+
+**If someone asks about the Baltic Dry Index**
+
+- It is one of the ingredients here. It tracks the cost of shipping raw materials such as coal and iron ore. It leaves out containers and oil.
+
+**Read with care**
+
+- The index does not say what caused each move. The labels are ours. Pressure was already rising in December 2025, before the war.
+- The Fed revises past months.
+
+Source: Global Supply Chain Pressure Index, data through November 2026. © 2026 Federal Reserve Bank of New York. Content from the New York Fed subject to the Terms of Use at newyorkfed.org. The chart, its title and its labels are ours, not the New York Fed's. Ingredients: Liberty Street Economics, January 2022.
+:::
+
+## Tariffs moved trade. They didn't stop it. {#tariffs}
+
+![](../output/intro/blog/container_imports.webp){fig-alt="Lollipop chart of the change in container imports by region in 2025: Africa up 16 percent, Latin America up 12, Europe up 9, West Central Asia up 9, Oceania up 1, Far East Asia down 1, North America down 1"}
+
+[container_imports]{.file}
+
+::: {.notes}
+Even the experts were surprised. In April 2025 the World Trade Organization expected world trade in goods to shrink 0.2% that year. It grew 4.6%.
+
+- The US is one customer among many. Other regions bought more.
+- Goods took other routes. North America bought much less from China and much more from Southeast Asia.
+- Spending on artificial intelligence equipment boomed. The WTO says that made up for the damage from tariffs.
+- The average US tariff was about 2% at the start of 2025, peaked at 28% in April and May, and was 17% in January 2026.
+
+**Read with care**
+
+- This does not show that tariffs did no harm. Trade might have grown faster without them.
+- Far East Asia also fell 1%. Maersk points to weak imports into China.
+- Trade inside each region is left out, and the last three months of 2025 are Maersk's estimate.
+
+Sources: Maersk Annual Report 2025, pages 14 and 15, with tariff rates from the Yale Budget Lab. World Trade Organization, Global Trade Outlook, April 2025 and March 2026.
+:::
+
+## Who profits when a chokepoint closes?
+
+![](../output/hormuz/blog/line_forecasts.webp){fig-alt="Forecasts of 2026 operating profit. Maersk: from between a 1.5 billion dollar loss and a 1 billion profit early in the year, to a profit of 8 to 8.5 billion in November. Hapag-Lloyd: from between a 1.5 billion loss and a 0.5 billion profit, to a profit of 2 to 2.4 billion"}
+
+[line_forecasts]{.file}
+
+::: {.notes}
+The companies that own the ships. When ships are held up, there is less room for cargo, and the price of shipping goes up.
+
+- Maersk's average price to ship a 40-foot container rose 46% in a year, to \$3,287. Its costs rose too: fuel cost 49% more per ton.
+- Hormuz was not the only cause. Both companies also name jammed ports, bad weather in East Asia and strong demand. Neither says how much came from Hormuz alone.
+- For comparison, operating profit in 2025 was \$3.4 billion at Maersk and \$1.1 billion at Hapag-Lloyd.
+- It works in reverse. Hapag-Lloyd warned that reopening the Red Sea would cut its costs, but the extra ship space "could put pressure on freight rates."
+- Maersk's first forecast is from February, before the war. Hapag-Lloyd's is from March, just after it began, and says the effects "could not be fully assessed."
+
+Sources: Maersk Annual Report 2025, pages 7 and 25, and Interim Report Q3 2026, pages 3, 6, 9 and 10. Hapag-Lloyd Annual Report 2025, page 41, and Quarterly Report 9M 2026, page 17.
+:::
+
+## What war costs a ship insurer
+
+![](../output/intro/blog/war_claims.webp){fig-alt="Lollipop chart of yearly claims at DNK, 2014 to 2026. Close to zero in most years. 66 million dollars in 2019, Persian Gulf; 47 million in 2022, Ukraine; 28 million in 2023, Red Sea and Nigeria; 143 million in the first nine months of 2026, Iran war"}
+
+[war_claims]{.file}
+
+::: {.notes}
+**What DNK is**
+
+- DNK is short for Den Norske Krigsforsikring for Skib: Norwegian war insurance for ships. It started in Oslo in 1935.
+- It covers war, terrorism and piracy, which ordinary ship insurance generally leaves out.
+- It is a mutual: the shipowners it insures own it. At the end of 2025 it covered 3,244 ships and rigs, worth \$271 billion.
+
+**Why these numbers**
+
+- Most insurers mix war with fires, storms and collisions. DNK does almost nothing but war, so its claims show what conflict costs ships.
+- It publishes its accounts every year, so we can compare 2026 with earlier trouble.
+- We start in 2014 because earlier reports counted claims in a different way.
+
+**The big years**
+
+- 2019: four incidents, two of them in the Persian Gulf.
+- 2022: two insured vessels trapped by the war in Ukraine.
+- 2023: two incidents in the Red Sea and one in Nigeria.
+- 2026: ships in the Gulf unable to work, and tankers hit in July in the Gulf of Oman and the Black Sea. DNK does not split the total by place.
+
+**Read with care**
+
+- 2026 covers January to September only, and has not been audited.
+- This is one Norwegian insurer, not the whole world.
+- These are claims before DNK's own insurers pay their share. In 2026 they cover \$102 million of the \$143 million.
+- In 2020 and 2025, DNK lowered its estimates for earlier claims, so the total falls below zero.
+
+Sources: DNK annual reports, 2015 to 2025, and interim reports for 2026.
+:::
+
+# References
+
+::: {#refs}
+:::
+
+## Where the data comes from {.words .summary}
+
+| Data | Who provides it |
+|:---|:---|
+| **Ship beacons** | World Bank, IMF, European Union |
+| **Satellites** | European Union, NASA |
+| **Attacks** | UN shipping agency, British navy, Wikipedia |
+| **Trade** | UN trade agency, Oxford |
+| **Ship sizes** | Canal authorities, Port of Hamburg, Wikipedia |
+| **Gas prices** | New York futures market |
+| **Sea and land** | NOAA, European Union, Natural Earth |
+| **Panama's water** | Panama Canal Authority, NOAA |
+
+: {tbl-colwidths="[25,75]"}
+
+::: {.notes}
+Every source, with links, is listed on the next two slides.
+:::
+
+## Data sources: ships, trade and attacks {.words .sources}
+
+| Source | What it is |
+|:---|:---|
+| [World Bank and IMF](https://datacatalog.worldbank.org/search/dataset/0037580) | Beacon signals from ships, 2015 to early 2021: the glowing lane maps |
+| [UN Global Platform and IMF PortWatch](https://portwatch.imf.org) | Ships per day since 2019, estimated from ship beacons |
+| [EU maritime safety agency, from EMODnet](https://emodnet.ec.europa.eu/en/human-activities) | Ship routes from beacons, monthly since 2019, European waters only |
+| [CIA map, 2012](https://github.com/newzealandpaul/Shipping-Lanes) | Main shipping lanes as lines, traced by Benden (2022) |
+| [Verschuur and Hall, 2025](https://doi.org/10.5281/zenodo.19663059) | How much of each country's sea imports use each chokepoint, 2022 trade |
+| [UNCTAD, the UN trade agency](https://unctad.org/publication/review-maritime-transport-2026) | How much of world trade goes by sea |
+| World Trade Organization, [2025](https://www.wto.org/english/res_e/booksp_e/trade_outlook25_e.pdf) and [2026](https://www.wto.org/english/news_e/news_docs/embargoed_trade_outlook_march26_e.pdf) | Growth in world trade: the forecast and what happened |
+| [Federal Reserve Bank of New York](https://www.newyorkfed.org/research/policy/gscpi) | Supply chain pressure, monthly since 1998 |
+| [Panama](https://pancanal.com/wp-content/uploads/2021/08/N01-2026-Vessel-Requirements_BMV.pdf) and [Suez](https://www.suezcanal.gov.eg/FlipPDFFiles/RulesOfNavigation/files/basic-html/page77.html) canal authorities | The largest ships each canal allows |
+| [Port of Hamburg](https://www.hafen-hamburg.de/en/vessels/rio-madeira-3626/), [Wikipedia](https://en.wikipedia.org/wiki/Ever_Given), [US EIA](https://www.eia.gov/todayinenergy/detail.php?id=17991) | Sizes of the ships, and oil in a supertanker |
+| [CompaniesMarketCap](https://companiesmarketcap.com/maritime-transportation/largest-companies-by-market-cap/), [Yahoo Finance](https://finance.yahoo.com/quote/1919.HK/) | What shipping companies are worth, December 2026 |
+| [Maersk](https://investor.maersk.com/static-files/d2b58e5f-0772-4ec3-8a62-49533c45d4d1) and [Hapag-Lloyd](https://www.hapag-lloyd.com/content/dam/website/downloads/pdf/HLAG_9M_2026_EN.pdf) reports | Profit forecasts for 2026, and container imports by region |
+| [DNK](https://www.warrisk.no/docs/finance/Financial%20Report/2025/Annual%20Report%202025.pdf), Norwegian war insurer | War claims by ships, 2014 to September 2026 |
+| [International Maritime Organization](https://www.imo.org/en/mediacentre/hottopics/pages/middle-east-highlighted-incidents.aspx) | Attacks on ships near Hormuz since March 2026 |
+| [UKMTO, British navy](https://www.ukmto.org/maritime-security-alerts) | Attacks, warnings and advisories reported by ships, 2026 |
+| [Wikipedia](https://en.wikipedia.org/wiki/Houthi_attacks_on_commercial_vessels) | Houthi attacks on ships since November 2023 |
+| [NYMEX futures, from Yahoo Finance](https://finance.yahoo.com/quote/JKM=F/) | Natural gas prices in Asia and the US, each trading day |
+
+: {tbl-colwidths="[40,60]"}
+
+## Data sources: satellites, sea, land and water {.words .sources}
+
+| Source | What it is |
+|:---|:---|
+| [Sentinel-1, EU and ESA](https://planetarycomputer.microsoft.com/dataset/sentinel-1-grd) | Radar that sees ships even with their beacons off |
+| [Sentinel-2, EU and ESA](https://planetarycomputer.microsoft.com/dataset/sentinel-2-l2a) | Photos of ships, canals, bridges and reefs |
+| [NASA](https://eol.jsc.nasa.gov/SearchPhotos/photo.pl?mission=ISS064&roll=E&frame=48480) | Astronaut photo of the Ever Given, 2021 |
+| [Clipper, Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Ais_dcu_bridge.jpg) | Photo of a ship's beacon panel, [CC BY 2.5](https://creativecommons.org/licenses/by/2.5/) |
+| [Bernard Spragg, Flickr](https://www.flickr.com/photos/88123769@N02/50331727453) | Photo of the container ship Rio Madeira, public domain |
+| [NOAA ETOPO 2022](https://doi.org/10.25921/fd45-gt74) | Bathymetry: depth of the sea floor, about every 450 m |
+| [GMRT](https://www.gmrt.org) | Bathymetry for the Gulf of Panama, where ETOPO has errors |
+| [Copernicus DEM, EU and ESA](https://registry.opendata.aws/copernicus-dem/) | Elevation: height of the land, about every 90 m |
+| [GSHHG](https://www.soest.hawaii.edu/pwessel/gshhg/) and [Natural Earth](https://www.naturalearthdata.com/) | Coastlines and borders |
+| [International Hydrographic Organization](https://epic.awi.de/id/eprint/29772/1/IHO1953a.pdf) | Where some straits officially begin and end |
+| [Panama Canal Authority](https://evtms-rpts.pancanal.com/eng/h2o/index.html) | Gatun Lake level each day since 1965, and the forecast |
+| [NOAA Oceanic Niño Index](https://www.cpc.ncep.noaa.gov/data/indices/oni.ascii.txt) | El Niño strength |
+
+: {tbl-colwidths="[40,60]"}

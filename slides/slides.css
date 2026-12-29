@@ -1,0 +1,55 @@
+/* the same font as the pictures; the files are in fonts/ */
+@font-face { font-family: "Atkinson Hyperlegible"; src: url("../fonts/AtkinsonHyperlegible-Regular.ttf"); font-weight: 400; font-style: normal; }
+@font-face { font-family: "Atkinson Hyperlegible"; src: url("../fonts/AtkinsonHyperlegible-Bold.ttf"); font-weight: 700; font-style: normal; }
+@font-face { font-family: "Atkinson Hyperlegible"; src: url("../fonts/AtkinsonHyperlegible-Italic.ttf"); font-weight: 400; font-style: italic; }
+@font-face { font-family: "Atkinson Hyperlegible"; src: url("../fonts/AtkinsonHyperlegible-BoldItalic.ttf"); font-weight: 700; font-style: italic; }
+/* headings only */
+@font-face { font-family: "Source Serif 4"; src: url("../fonts/SourceSerif4.ttf"); font-weight: 200 900; }
+.reveal, .reveal .slide-menu-button { font-family: "Atkinson Hyperlegible", sans-serif; }
+.reveal h1, .reveal h2 { font-family: "Source Serif 4", serif; font-weight: 700; font-variant-ligatures: none; }   /* no joined letters, such as ft */
+.reveal h1 { font-size: 1.8em; }
+.reveal h2 { font-size: 0.8em; margin: 0 0 8px 0; }
+.reveal .words h2 { font-size: 1.2em; margin-bottom: 20px; }   /* slides with only words: title larger than the bullets */
+/* one picture per slide: centered, as tall as the slide allows */
+.reveal img.r-stretch { display: block; margin: 0 auto; }
+.reveal .file { position: absolute; right: 0; top: 0; font-size: 0.5em; color: #777; font-family: monospace; }
+.reveal .facts table { font-size: 0.75em; margin: 0; width: 100%; }
+.reveal .facts table td:first-child { font-weight: 700; white-space: nowrap; }
+.reveal .table table { font-size: 0.42em; }
+.reveal [class^="grid"] { display: grid; gap: 10px; align-items: start; }
+.reveal [class^="grid"] p, .reveal [class^="grid"] figure { display: contents; }
+.reveal [class^="grid"] img { width: 100%; margin: 0; }
+.reveal .grid3 { grid-template-columns: repeat(3, 1fr); }
+.reveal .grid4 { grid-template-columns: repeat(4, 1fr); }
+.reveal .grid5 { grid-template-columns: repeat(5, 1fr); }
+.reveal .sources table { font-size: 0.57em; }
+/* title slide: light text on the dark blue of the beacon maps */
+.reveal #title-slide h1, .reveal #title-slide p, .reveal #title-slide div { color: #ffffff; }
+/* title above the neck of the hourglass, name and date below it */
+.reveal .slides section#title-slide { top: 0 !important; height: 100%; }
+.reveal #title-slide h1 { position: absolute; top: 130px; left: 0; width: 100%; margin: 0; }
+.reveal #title-slide .quarto-title-authors { position: absolute; top: 705px; left: 0; width: 100%; margin: 0; }
+.reveal #title-slide .date { position: absolute; top: 785px; left: 0; width: 100%; margin: 0; }
+/* data sources: the short table up front, the full lists at the back */
+.reveal .summary table { margin: 0; width: 100%; font-size: 1em; }
+.reveal .summary table, .reveal .facts table { border-collapse: collapse; border: 2px solid #071a2f; }
+.reveal .summary table th, .reveal .facts table th { background: #071a2f; color: #ffffff; padding: 0.4em 0.7em; border: none; }
+.reveal .summary table td, .reveal .facts table td { border: 2px solid #c8ced4 !important; padding: 0.4em 0.7em; }
+.reveal .words.sources table { font-size: 0.7em; margin: 0; width: 100%; }
+/* 2 px, because a 1 px line can vanish when the slide is scaled down to a window */
+.reveal .sources table td, .reveal .sources table th, .reveal .table table td, .reveal .table table th { border-bottom: 2px solid #c8ced4 !important; }
+/* opening map fills the slide; its title sits on the dark Arctic */
+.reveal .opener h2 { color: #ffffff; font-size: 1.3em; text-shadow: 0 0 12px #071a2f, 0 0 12px #071a2f, 0 0 6px #071a2f; }
+/* photo fills the slide; its title sits on the sky */
+.reveal .photo h2 { font-size: 1.3em; color: #071a2f; }
+/* citation number after a slide title: small and gray */
+.reveal h2 .citation, .reveal h2 .citation a { font-size: 0.8em; font-weight: 400; color: #6b7785; }
+/* section slides: the elevation map fills the slide, its title drawn like the names on the maps */
+.reveal .slides section.place { top: 0 !important; height: 100%; }
+.reveal .place h1 { position: absolute; left: 40px; top: -12px; margin: 0 !important; padding: 0; font-size: 1.85em !important; color: #071a2f;
+  text-shadow: 4px 0 #fff, -4px 0 #fff, 0 4px #fff, 0 -4px #fff, 3px 3px #fff, -3px 3px #fff, 3px -3px #fff, -3px -3px #fff; }
+/* white where the title sits on deep water */
+.reveal #panama-canal h1, .reveal #financial-impact h1 { color: #ffffff; text-shadow: 0 0 12px #071a2f, 0 0 6px #071a2f; }
+/* these have a city or the small map in that corner */
+.reveal #strait-of-malacca h1 { left: 350px; }
+.reveal #strait-of-dover h1 { left: 620px; }
