@@ -1,0 +1,14 @@
+<script>
+// the Intro card heads its column in the overview, and is stepped over everywhere else
+window.addEventListener("load", function () {
+  const card = document.querySelector("section.overview-only");
+  function skip(from) {
+    if (Reveal.isOverview() || Reveal.getCurrentSlide() !== card) return;
+    const h = Reveal.getIndices(card).h;
+    if (from === card.nextElementSibling) Reveal.slide(h - 1); else Reveal.slide(h, 1);
+  }
+  Reveal.on("slidechanged", function (e) { skip(e.previousSlide); });
+  Reveal.on("overviewhidden", function () { skip(null); });
+  if (Reveal.isReady()) skip(null); else Reveal.on("ready", function () { skip(null); });
+});
+</script>

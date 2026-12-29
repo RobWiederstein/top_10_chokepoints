@@ -7,3 +7,4 @@ plots.html
 slides/*.html
 output/
 Rplots.pdf
+!slides/skip_intro.html

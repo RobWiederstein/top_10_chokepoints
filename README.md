@@ -1,4 +1,4 @@
-# Top 10 Security
+# Top 10 Chokepoints
 
 Maps of ten chokepoints that matter to global security, for a series of 11 blog
 posts: an introduction to chokepoints, then a close-up of each one.
